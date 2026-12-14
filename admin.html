@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم ALNOOR SD</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5f8;
+      color: #222;
+    }
+    header {
+      background: #142d4e;
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    main {
+      max-width: 700px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+    h2 { margin-top: 0; }
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input, textarea {
+      border: 1px solid #ccc;
+    }
+    button {
+      border: 0;
+      background: #142d4e;
+      color: white;
+      cursor: pointer;
+    }
+    .note {
+      color: #8a4b08;
+      background: #fff3dc;
+      padding: 12px;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ALNOOR SD</h1>
+  <p>لوحة إدارة المتجر</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>إضافة منتج جديد</h2>
+    <input id="name" placeholder="اسم المنتج">
+    <input id="price" type="number" placeholder="السعر">
+    <input id="image" placeholder="رابط صورة المنتج">
+    <textarea id="description" placeholder="وصف المنتج"></textarea>
+    <button onclick="addProduct()">إضافة المنتج</button>
+    <p id="message"></p>
+  </div>
+
+  <div class="card">
+    <h2>المنتجات المضافة</h2>
+    <div id="products">لا توجد منتجات بعد.</div>
+  </div>
+
+  <div class="card">
+    <h2>معلومات الإدارة</h2>
+    <p>هذه نسخة أولية من لوحة التحكم.</p>
+    <p class="note">
+      تنبيه: هذه الصفحة ليست محمية بتسجيل دخول حقيقي،
+      والمنتجات محفوظة في هذا المتصفح فقط. سنضيف الحماية
+      والحفظ المشترك لاحقاً قبل استخدامها فعلياً.
+    </p>
+  </div>
+</main>
+
+<script>
+  let products = JSON.parse(localStorage.getItem("alnoorProducts") || "[]");
+
+  function showProducts() {
+    const area = document.getElementById("products");
+    if (!products.length) {
+      area.textContent = "لا توجد منتجات بعد.";
+      return;
+    }
+
+    area.innerHTML = "";
+    products.forEach((p, i) => {
+      const item = document.createElement("div");
+      item.style.padding = "10px";
+      item.style.borderBottom = "1px solid #ddd";
+      item.textContent = `${p.name} — ${p.price}`;
+      area.appendChild(item);
+    });
+  }
+
+  function addProduct() {
+    const name = document.getElementById("name").value.trim();
+    const price = document.getElementById("price").value;
+    const image = document.getElementById("image").value.trim();
+    const description = document.getElementById("description").value.trim();
+
+    if (!name || !price) {
+      document.getElementById("message").textContent =
+        "أدخل اسم المنتج والسعر أولاً.";
+      return;
+    }
+
+    products.push({ name, price, image, description });
+    localStorage.setItem("alnoorProducts", JSON.stringify(products));
+    document.getElementById("message").textContent = "تمت إضافة المنتج في هذا المتصفح.";
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("image").value = "";
+    document.getElementById("description").value = "";
+    showProducts();
+  }
+
+  showProducts();
+</script>
+
+</body>
+</html>
